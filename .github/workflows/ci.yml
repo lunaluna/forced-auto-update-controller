@@ -104,4 +104,12 @@ jobs:
           # 意図的な実装（1.8.0〜）であり、wp.org 未登録スラッグの乗っ取り防止
           # （H-1、サブスクワッティング型サプライチェーン攻撃対策）は引き続き有効。
           # 既知の false positive として無視する.
-          ignore-codes: 'plugin_updater_detected'
+          #
+          # plugin_header_tested_up_to_not_allowed と update_modification_detected は
+          # Plugin Check 2.2.0(2026-12-04 の CI で確認)で増えた指摘.
+          # - plugin_header_tested_up_to_not_allowed: 「Tested up to は readme にだけ書く」という
+          #   wp.org のルール. 同梱の lib/l2d-updater は本体ヘッダーの Tested up to を読んで
+          #   更新情報の互換性の表示に使うため、本体ヘッダーから消せない.
+          # - update_modification_detected(警告): auto_update_plugin などの更新の処理を変える
+          #   フィルターの検出. 自動更新を制御するのがこのプラグインの役目なので、意図どおり.
+          ignore-codes: 'plugin_updater_detected,plugin_header_tested_up_to_not_allowed,update_modification_detected'
