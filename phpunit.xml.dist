@@ -6,6 +6,8 @@
     <testsuites>
         <testsuite name="unit">
             <directory suffix="Test.php">tests</directory>
+            <!-- 統合テストは本物の WordPress を読むので、phpunit-integration.xml.dist で別に実行する. -->
+            <exclude>tests/integration</exclude>
         </testsuite>
     </testsuites>
 </phpunit>

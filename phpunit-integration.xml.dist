@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	統合テスト(本物の WordPress を読み込むテスト)の設定.
+	wp-env の tests-cli コンテナで実行する(npm run core-compat の all コマンド).
+	XML のコメントには二重ハイフンを書けないため、コマンドの書き方は README や core-compat.yml を参照.
+	単体テスト(phpunit.xml.dist)とは bootstrap が違うので、別のプロセスで実行する.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/integration/bootstrap.php"
+         colors="true">
+    <testsuites>
+        <testsuite name="integration">
+            <directory suffix="Test.php">tests/integration</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

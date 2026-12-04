@@ -1,0 +1,16 @@
+{
+	"slug": "forced-auto-update-controller",
+	"php_version": "8.1",
+	"integration": {
+		"phpunit_config": "phpunit-integration.xml.dist"
+	},
+	"smoke_urls": [
+		"/",
+		"/wp-admin/",
+		"/wp-admin/options-general.php?page=fauc-forced-auto-update-controller",
+		"/wp-admin/plugins.php",
+		"/wp-admin/themes.php",
+		"/wp-admin/update-core.php",
+		"/wp-admin/site-health.php"
+	]
+}
