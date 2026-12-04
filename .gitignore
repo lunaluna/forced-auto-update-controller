@@ -2,3 +2,8 @@
 .DS_Store
 /forced-auto-update-controller.*.zip
 /.phpunit.result.cache
+
+# 互換テスト(npm run core-compat)の一時ファイルと依存パッケージ.
+/node_modules/
+/package-lock.json
+/.wp-env.override.json

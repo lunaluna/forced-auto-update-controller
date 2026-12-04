@@ -1,0 +1,11 @@
+{
+	"name": "forced-auto-update-controller",
+	"private": true,
+	"scripts": {
+		"wp-env": "wp-env",
+		"core-compat": "npx -y -p github:lunaluna/l2d-wp-github-update-lib#$(grep -oE 'plugin-core-compat.yml@[0-9.]+' .github/workflows/core-compat.yml | cut -d@ -f2) core-compat"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0"
+	}
+}

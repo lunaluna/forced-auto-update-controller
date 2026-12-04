@@ -98,7 +98,8 @@ jobs:
           build-dir: '.'
           # 開発用ファイル（配布物には含まれない）は検査対象から除外する.
           exclude-directories: '.github,vendor,tests,bin,lib'
-          exclude-files: '.editorconfig,.gitignore,.distignore,composer.json,composer.lock,phpcs.xml.dist,phpstan.neon.dist,phpunit.xml.dist'
+          # .core-compat.json 以降の 4 つは互換テスト(core-compat.yml)用のファイル.
+          exclude-files: '.editorconfig,.gitignore,.distignore,composer.json,composer.lock,phpcs.xml.dist,phpstan.neon.dist,phpunit.xml.dist,.core-compat.json,.wp-env.json,package.json,phpunit-integration.xml.dist'
           # Update URI: false を維持したまま GitHub Releases から自己更新する
           # 意図的な実装（1.8.0〜）であり、wp.org 未登録スラッグの乗っ取り防止
           # （H-1、サブスクワッティング型サプライチェーン攻撃対策）は引き続き有効。
